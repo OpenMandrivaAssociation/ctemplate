@@ -8,7 +8,7 @@ Release:	4
 Summary:	Simple but powerful template language for C++
 Group:		System/Libraries
 License:	BSD
-URL:		https://code.google.com/p/ctemplate/
+URL:		https://github.com/olafvdspek/ctemplate
 Source0:	https://ctemplate.googlecode.com/files/%{name}-%{name}-%{version}.tar.gz
 BuildRequires:	autoconf
 BuildRequires:	automake
