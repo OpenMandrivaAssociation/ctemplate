@@ -3,18 +3,18 @@
 %define	develname %mklibname ctemplate -d
 
 Name:		ctemplate
-Version:	2.3
-Release:	4
+Version:	2.4
+Release:	1
 Summary:	Simple but powerful template language for C++
 Group:		System/Libraries
 License:	BSD
 URL:		https://github.com/olafvdspek/ctemplate
-Source0:	https://ctemplate.googlecode.com/files/%{name}-%{name}-%{version}.tar.gz
+Source0:	https://github.com/OlafvdSpek/ctemplate/archive/refs/tags/ctemplate-%{version}.tar.gz#/%{name}-%{name}-%{version}.tar.gz
 BuildRequires:	autoconf
 BuildRequires:	automake
 BuildRequires:	libtool-base
 BuildRequires:	slibtool
-BuildRequires:	python2
+BuildRequires:	python
 BuildRequires:	make
 
 %description
@@ -49,7 +49,6 @@ files for developing applications that use the ctemplate package.
 
 %prep
 %setup -qn %{name}-%{name}-%{version}
-find . -name *.py -exec sed -i 's/env python/env python2/' {} \;
 %build
 export PTHREAD_LIBS="-lpthread"
 %configure -enable-static=no
