@@ -41,7 +41,7 @@ without limiting the power of the template *system*.  Indeed, Google's
 Summary:	Development files for the %{name} library
 Group:		Development/C
 Provides:	%{name}-devel = %{EVRD}
-Requires:	%{libname} = %{version}
+Requires:	%{libname} = %{EVRD}
 
 %description -n	%{develname}
 The ctemplate-devel package contains static and debug libraries and header
@@ -51,7 +51,12 @@ files for developing applications that use the ctemplate package.
 %setup -qn %{name}-%{name}-%{version}
 %build
 export PTHREAD_LIBS="-lpthread"
-%configure -enable-static=no
+# The tag archive does not ship src/config.h.in. %%configure runs automake
+# before autoconf, and automake stops when that file is missing.
+slibtoolize --force
+aclocal -Im4
+autoheader
+%configure
 %make
 
 %check
