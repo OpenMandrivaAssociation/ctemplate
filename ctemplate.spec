@@ -65,13 +65,16 @@ autoheader
 %install
 %__rm -rf %{buildroot}
 %makeinstall_std
-rm -f %{buildroot}%{_docdir}/%{name}-%{version}/INSTALL
+# AC_INIT still says 2.3, so the installed doc directory is not ctemplate-2.4.
+rm -rf %{buildroot}%{_docdir}
 
 %files -n %{libname}
+%license COPYING
 %{_libdir}/*.so.%{major}*
 
 %files -n %{develname}
-%doc %{_docdir}/%{name}-%{version}
+%doc AUTHORS ChangeLog NEWS README README.md
+%doc doc/*.html doc/*.css
 %{_includedir}/ctemplate/*
 %{_bindir}/diff_tpl_auto_escape
 %{_bindir}/make_tpl_varnames_h
